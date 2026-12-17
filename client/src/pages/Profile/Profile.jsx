@@ -859,6 +859,7 @@ const Profile = () => {
 
           </div>
 
+          
           <div className={`profile-card ai-intelligence-card${profileLoading ? " is-profile-loading" : ""}`}>
             <div className="section-title">
               <span>AI RESUME INTELLIGENCE & DOMAIN ANALYTICS</span>
@@ -870,57 +871,74 @@ const Profile = () => {
             </div>
 
             {profileLoading && (
-              <div className="profile-card-skeleton" role="status" aria-label="Loading profile intelligence">
+              <div
+                className="profile-card-skeleton"
+                role="status"
+                aria-label="Loading profile intelligence"
+              >
                 <span />
                 <span />
                 <span />
               </div>
             )}
 
-            {!profileLoading && <div className="domain-profile-grid">
-              <div>
-                <span>Primary Domain</span>
-                <strong>{primaryDomain}</strong>
-              </div>}
-              <div>
-                <span>Secondary Domain</span>
-                <strong>
-                  {user?.secondary_domain ||
-                    (analysisReady ? "None" : secondaryDomain)}
-                </strong>
+            {!profileLoading && (
+              <div className="domain-profile-grid">
+                <div>
+                  <span>Primary Domain</span>
+                  <strong>{primaryDomain}</strong>
+                </div>
+
+                <div>
+                  <span>Secondary Domain</span>
+                  <strong>
+                    {user?.secondary_domain ||
+                      (analysisReady ? "None" : secondaryDomain)}
+                  </strong>
+                </div>
+
+                <div>
+                  <span>Specialization</span>
+                  <strong>{specialization}</strong>
+                </div>
+
+                <div>
+                  <span>Professional Role</span>
+                  <strong>
+                    {user?.professional_role || specialization}
+                  </strong>
+                </div>
+
+                <div>
+                  <span>Technology Ecosystem</span>
+                  <strong>
+                    {user?.technology_ecosystem || "Not identified"}
+                  </strong>
+                </div>
+
+                <div>
+                  <span>Confidence</span>
+                  <strong>
+                    {confidence === null
+                      ? analysisUnavailable
+                        ? "Unavailable"
+                        : hasResume
+                          ? "Pending analysis"
+                          : "—"
+                      : confidence === 0 &&
+                          primaryDomain ===
+                            "Insufficient evidence for domain classification"
+                        ? "Insufficient evidence"
+                        : `${confidence.toFixed(1)}%`}
+                  </strong>
+                </div>
               </div>
-              <div>
-                <span>Specialization</span>
-                <strong>{specialization}</strong>
-              </div>
-              <div>
-                <span>Professional Role</span>
-                <strong>{user?.professional_role || specialization}</strong>
-              </div>
-              <div>
-                <span>Technology Ecosystem</span>
-                <strong>{user?.technology_ecosystem || "Not identified"}</strong>
-              </div>
-              <div>
-                <span>Confidence</span>
-                <strong>
-                  {confidence === null
-                    ? analysisUnavailable
-                      ? "Unavailable"
-                      : hasResume
-                        ? "Pending analysis"
-                        : "—"
-                    : confidence === 0 &&
-                      primaryDomain === "Insufficient evidence for domain classification"
-                      ? "Insufficient evidence"
-                    : `${confidence.toFixed(1)}%`}
-                </strong>
-              </div>
-            </div>
+            )}
 
             {Object.keys(domainScores).length > 0 && (
               <div className="domain-score-section">
                 <h3>Domain Scores</h3>
+
                 {Object.entries(domainScores)
                   .sort(([, left], [, right]) => right - left)
                   .map(([domain, score]) => (
@@ -929,10 +947,16 @@ const Profile = () => {
                         <span>{domain}</span>
                         <strong>{Number(score).toFixed(1)}</strong>
                       </div>
+
                       <div className="domain-score-track">
                         <div
                           className="domain-score-fill"
-                          style={{ width: `${Math.min(100, Number(score) || 0)}%` }}
+                          style={{
+                            width: `${Math.min(
+                              100,
+                              Number(score) || 0
+                            )}%`,
+                          }}
                         />
                       </div>
                     </div>
@@ -940,12 +964,15 @@ const Profile = () => {
               </div>
             )}
 
-            {(projectAnalysis.projectText || projectAnalysis.responsibilityText) && (
+            {(projectAnalysis.projectText ||
+              projectAnalysis.responsibilityText) && (
               <div className="project-analysis">
                 <h3>Project & Responsibility Evidence</h3>
+
                 {projectAnalysis.projectText && (
                   <p>{projectAnalysis.projectText}</p>
                 )}
+
                 {projectAnalysis.responsibilityText && (
                   <p>{projectAnalysis.responsibilityText}</p>
                 )}
@@ -955,11 +982,16 @@ const Profile = () => {
             {technologyRelationships.length > 0 && (
               <div className="learning-recommendations">
                 <h3>Technology Relationships</h3>
+
                 {technologyRelationships.map((item, index) => (
-                  <p key={`${item.name || item.domain || "relationship"}-${index}`}>
+                  <p
+                    key={`${item.name || item.domain || "relationship"}-${index}`}
+                  >
                     <strong>{item.name || item.domain}</strong>
                     {" — "}
-                    {(item.technologies || item.supporting_skills || []).join(", ")}
+                    {(item.technologies ||
+                      item.supporting_skills ||
+                      []).join(", ")}
                     {item.reason ? `: ${item.reason}` : ""}
                   </p>
                 ))}
@@ -978,17 +1010,20 @@ const Profile = () => {
                 </div>
               )}
 
-              {proposedDomains.length > 0 && (
-                <div className="learning-recommendations">
-                  <h3>Domain Proposals (Review Required)</h3>
-                  <div className="intelligence-tags">
-                    {proposedDomains.map((item) => (
-                      <span key={item.name} title={item.reason}>{item.name}</span>
-                    ))}
-                  </div>
+            {proposedDomains.length > 0 && (
+              <div className="learning-recommendations">
+                <h3>Domain Proposals (Review Required)</h3>
+                <div className="intelligence-tags">
+                  {proposedDomains.map((item) => (
+                    <span key={item.name} title={item.reason}>
+                      {item.name}
+                    </span>
+                  ))}
                 </div>
-              )}
+              </div>
+            )}
           </div>
+
 
           <div className={`profile-card resume-skills-analytics${profileLoading ? " is-profile-loading" : ""}`}>
               <div className="section-title">
