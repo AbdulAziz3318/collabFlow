@@ -1,0 +1,41 @@
+.projects-page {
+  width: 100%;
+  min-height: calc(100vh - 70px);
+  padding: 8px 0 40px;
+  background: var(--page-bg);
+  color: var(--text-color);
+}
+
+.projects-state {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  min-height: 220px;
+  place-content: center;
+  border: 1px dashed var(--border-color);
+  border-radius: var(--radius-lg);
+  background: var(--card-bg);
+  color: var(--muted-text);
+  font-size: 13px;
+  text-align: center;
+}
+
+.projects-state-error {
+  border-color: rgba(239, 68, 68, 0.3);
+  color: var(--danger);
+}
+
+.projects-state button {
+  padding: 8px 13px;
+  border-radius: var(--radius-sm);
+  background: var(--primary-dark);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+@media (max-width: 768px) {
+  .projects-page {
+    padding: 4px 0 28px;
+  }
+}

@@ -1,0 +1,85 @@
+.member-id-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 6px 9px;
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  border-radius: 8px;
+  background: rgba(99, 102, 241, 0.07);
+  color: var(--text-color, #334155);
+}
+
+.member-id-label {
+  color: var(--muted-text, #64748b);
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.member-id-value {
+  color: #4338ca;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.member-id-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #6366f1;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.member-id-copy:hover {
+  background: rgba(99, 102, 241, 0.14);
+  color: #3730a3;
+}
+
+.member-id-copy:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 2px;
+}
+
+.member-id-feedback {
+  color: var(--muted-text, #64748b);
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.member-id-badge--compact {
+  gap: 6px;
+  padding: 4px 7px;
+}
+
+.member-id-badge--compact .member-id-label {
+  font-size: 9px;
+}
+
+.member-id-badge--inline {
+  padding: 3px 7px;
+  border-radius: 6px;
+}
+
+html[data-theme="dark"] .member-id-badge {
+  border-color: rgba(129, 140, 248, 0.3);
+  background: rgba(99, 102, 241, 0.13);
+}
+
+html[data-theme="dark"] .member-id-value {
+  color: #c7d2fe;
+}
+
+html[data-theme="dark"] .member-id-copy {
+  color: #a5b4fc;
+}
