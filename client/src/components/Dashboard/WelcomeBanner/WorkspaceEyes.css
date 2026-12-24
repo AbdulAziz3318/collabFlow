@@ -1,0 +1,46 @@
+.workspace-eyes {
+  --eye-x: 0px;
+  --eye-y: 0px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  width: 92px;
+  height: 58px;
+  border: 1px solid rgba(17, 19, 24, 0.14);
+  border-radius: 18px;
+  background: #c7f36b;
+  box-shadow: 0 10px 24px rgba(17, 19, 24, 0.16);
+}
+
+.workspace-eye {
+  position: relative;
+  width: 27px;
+  height: 34px;
+  border: 2px solid #111318;
+  border-radius: 50%;
+  background: #fffdf7;
+  overflow: hidden;
+}
+
+.workspace-eye > span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #111318;
+  transform:
+    translate(
+      calc(-50% + var(--eye-x)),
+      calc(-50% + var(--eye-y))
+    );
+  transition: transform 40ms linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-eye > span {
+    transition: none;
+  }
+}

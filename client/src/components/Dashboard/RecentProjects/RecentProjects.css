@@ -1,0 +1,114 @@
+.recent-projects {
+  min-width: 0;
+  padding: 22px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 14px;
+}
+
+.section-heading h2 {
+  color: var(--text-color);
+  font-size: 18px;
+  font-weight: 750;
+}
+
+.section-heading p {
+  margin-top: 4px;
+
+  color: var(--muted-text);
+  font-size: 12px;
+}
+
+.recent-project-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 25px;
+
+  padding: 15px 0;
+
+  border-bottom: 1px solid var(--border-color);
+}
+
+.recent-project-row:last-child {
+  border-bottom: none;
+}
+
+.recent-project-row strong {
+  display: block;
+
+  color: var(--text-color);
+  font-size: 13px;
+}
+
+.recent-project-row span {
+  display: block;
+
+  margin-top: 5px;
+
+  color: var(--muted-text);
+  font-size: 11px;
+}
+
+.recent-progress {
+  width: 150px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+}
+
+.recent-progress > div {
+  flex: 1;
+
+  height: 6px;
+
+  border-radius: 999px;
+
+  background: var(--surface-soft);
+
+  overflow: hidden;
+}
+
+.recent-progress > div span {
+  height: 100%;
+
+  margin: 0;
+
+  border-radius: 999px;
+
+  background: #c7f36b;
+}
+
+.recent-progress small {
+  color: var(--secondary-text);
+  font-size: 11px;
+}
+
+@media (max-width: 650px) {
+  .recent-projects {
+    padding: 18px;
+  }
+
+  .recent-project-row {
+    gap: 12px;
+  }
+
+  .recent-progress {
+    width: 120px;
+  }
+}
+.recent-projects {
+  border-radius: 14px;
+}

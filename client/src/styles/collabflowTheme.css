@@ -1,0 +1,342 @@
+:root {
+  --cf-ink: #111318;
+  --cf-aubergine: #211a2c;
+  --cf-lime: #c7f36b;
+  --cf-coral: #ff8066;
+  --cf-ivory: #f3f0e8;
+  --cf-lavender: #a7a3b4;
+  --cf-primary-text: #111318;
+  --cf-muted-ink: #65616c;
+  --cf-line: #ddd8c9;
+  --cf-card: #fffdf7;
+  --cf-shadow: 0 14px 34px rgba(17, 19, 24, 0.07);
+  --cf-radius: 16px;
+}
+
+html[data-theme="dark"] {
+  --cf-card: #211a2c;
+  --cf-line: #3a3344;
+  --cf-muted-ink: #c5c0cf;
+  --cf-primary-text: #f3f0e8;
+  --cf-shadow: 0 18px 42px rgba(0, 0, 0, 0.22);
+}
+
+.dashboard,
+.profile-page,
+.projects-page,
+.project-details-page,
+.tasks-page,
+.team-page,
+.settings-page,
+.assistant-page,
+.ai-page {
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+.dashboard {
+  background:
+    linear-gradient(180deg, rgba(199, 243, 107, 0.035), transparent 240px),
+    var(--page-bg);
+}
+
+.navbar {
+  background: rgba(255, 253, 247, 0.94);
+  border-bottom-color: var(--cf-line);
+  backdrop-filter: blur(16px);
+}
+
+html[data-theme="dark"] .navbar {
+  background: rgba(23, 21, 27, 0.94);
+}
+
+.sidebar {
+  border-right: 1px solid rgba(167, 163, 180, 0.14);
+}
+
+.menu-item {
+  border-radius: 11px;
+}
+
+.menu-item.active {
+  box-shadow: inset 3px 0 0 var(--cf-lime);
+}
+
+.navbar-icon-button:hover,
+.profile-button:hover {
+  color: var(--cf-primary-text);
+  background: var(--hover-bg);
+}
+
+.profile-card,
+.project-card,
+.project-panel,
+.project-details-hero,
+.project-progress-card,
+.member-card,
+.recent-projects,
+.recent-tasks,
+.stat-card,
+.task-column,
+.task-card,
+.settings-card,
+.modal {
+  border-radius: var(--cf-radius) !important;
+  box-shadow: var(--cf-shadow);
+}
+
+.profile-card,
+.project-card,
+.project-panel,
+.project-details-hero,
+.project-progress-card,
+.member-card,
+.recent-projects,
+.recent-tasks,
+.stat-card,
+.task-column,
+.task-card,
+.settings-card {
+  border-color: var(--cf-line) !important;
+}
+
+.profile-header,
+.project-header,
+.team-header,
+.tasks-header,
+.projects-header {
+  border-radius: var(--cf-radius);
+}
+
+button,
+.catalogue-skill-option,
+.selected-skill-row,
+.project-card,
+.task-card,
+.member-card,
+.stat-card,
+.recent-project-row,
+.recent-task-row {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(199, 243, 107, 0.72);
+  outline-offset: 2px;
+}
+
+.analyze-btn,
+.password-form button,
+.custom-skill-form button,
+.navbar-menu-button,
+.add-project-btn,
+.add-task-btn,
+.add-member-btn,
+.primary-action,
+.create-project-btn {
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--cf-lime) !important;
+  color: var(--cf-ink) !important;
+  font-weight: 800;
+}
+
+.analyze-btn:disabled,
+.password-form button:disabled,
+.custom-skill-form button:disabled {
+  background: #d8d4c8 !important;
+  color: #817d89 !important;
+  opacity: 0.72;
+}
+
+.reanalyze-btn,
+.secondary-action,
+.cancel-btn,
+.profile-dropdown-link {
+  border-color: var(--cf-line) !important;
+  border-radius: 10px;
+}
+
+.role-badge,
+.priority-chip,
+.status-badge,
+.member-role,
+.catalogue-skill-option.is-selected {
+  border-radius: 999px;
+}
+
+.role-badge,
+.priority-chip.medium,
+.catalogue-skill-option.is-selected {
+  background: #ffe4dc !important;
+  color: #9a4636 !important;
+}
+
+.priority-chip.low,
+.task-status-dot.done,
+.role-badge {
+  background: var(--cf-primary-soft) !important;
+  color: #4d6522 !important;
+}
+
+.empty-dashboard,
+.empty-skills,
+.profile-error-box,
+.resume-error,
+.password-error,
+.resume-success,
+.password-success {
+  border-radius: 12px;
+}
+
+.profile-header,
+.profile-card,
+.manual-skills-card,
+.resume-skills-analytics,
+.domain-profile-grid,
+.resume-skill-overview,
+.catalogue-skills-panel,
+.selected-skills-panel,
+.custom-skill-section,
+.skill-request-statuses {
+  min-width: 0;
+}
+
+.intelligence-tags,
+.catalogue-skills-grid,
+.skill-request-list,
+.selected-skills-list,
+.resume-skill-evidence-list {
+  min-width: 0;
+}
+
+.intelligence-tags span,
+.catalogue-skill-option span,
+.selected-skill-row strong,
+.selected-skill-row span,
+.skill-request-list article,
+.resume-skill-evidence-list article {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.workspace-eyes {
+  border-radius: 16px;
+  box-shadow: 0 10px 22px rgba(17, 19, 24, 0.16);
+}
+
+.welcome-ai-box {
+  border-color: rgba(243, 240, 232, 0.14);
+}
+
+.welcome-ai-box span {
+  color: var(--cf-lime);
+}
+
+.welcome-member-id .member-id-value {
+  color: var(--cf-lime);
+}
+
+.stat-icon.purple {
+  background: var(--cf-primary-soft) !important;
+  color: var(--cf-ink) !important;
+}
+
+.stat-icon.orange {
+  background: #ffe4dc !important;
+  color: #9a4636 !important;
+}
+
+.stat-icon.green {
+  background: var(--cf-aubergine) !important;
+  color: var(--cf-lime) !important;
+}
+
+.recent-progress > div span {
+  background: var(--cf-lime);
+}
+
+.task-status-dot.done {
+  background: var(--cf-lime);
+  box-shadow: 0 0 0 3px rgba(199, 243, 107, 0.15);
+}
+
+.priority-chip.high {
+  background: #ffe4dc;
+  color: #9a4636;
+}
+
+@media (max-width: 1100px) {
+  .welcome-ai-box {
+    grid-template-columns: 92px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .dashboard,
+  .profile-page,
+  .projects-page,
+  .project-details-page,
+  .tasks-page,
+  .team-page,
+  .settings-page {
+    max-width: 100vw;
+  }
+
+  .welcome-banner {
+    border-radius: 14px;
+  }
+
+  .welcome-ai-box {
+    grid-template-columns: 92px minmax(0, 1fr);
+  }
+
+  .profile-card,
+  .project-card,
+  .project-panel,
+  .project-details-hero,
+  .project-progress-card,
+  .member-card,
+  .recent-projects,
+  .recent-tasks,
+  .stat-card,
+  .task-column,
+  .task-card,
+  .settings-card {
+    border-radius: 13px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .welcome-ai-box {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome-ai-box .workspace-eyes,
+  .welcome-ai-box > span,
+  .welcome-ai-box > strong,
+  .welcome-ai-box > p {
+    grid-column: 1;
+  }
+
+  .welcome-ai-box .workspace-eyes {
+    grid-row: auto;
+    margin-bottom: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

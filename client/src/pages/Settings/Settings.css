@@ -1,0 +1,124 @@
+.settings-page {
+  padding: 8px 0 32px;
+  color: var(--text-color);
+}
+
+.settings-header {
+  margin-bottom: 24px;
+}
+
+.settings-header > span,
+.settings-card-copy > span {
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.15px;
+}
+
+.settings-header h1 {
+  margin: 6px 0;
+  color: var(--text-color);
+  font-size: 28px;
+  letter-spacing: -0.5px;
+}
+
+.settings-header p,
+.settings-card-copy p {
+  color: var(--secondary-text);
+  font-size: 13px;
+}
+
+.settings-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 860px;
+  padding: 20px;
+  margin-bottom: 14px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  background: var(--card-bg);
+  box-shadow: var(--shadow-sm);
+}
+
+.settings-card-icon {
+  display: grid;
+  flex: 0 0 44px;
+  place-items: center;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.settings-card-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.settings-card-copy h2 {
+  margin: 5px 0 3px;
+  color: var(--text-color);
+  font-size: 15px;
+}
+
+.settings-card-copy p {
+  margin: 0;
+  font-size: 12px;
+}
+
+.settings-toggle {
+  display: flex;
+  align-items: center;
+  width: 46px;
+  height: 26px;
+  padding: 3px;
+  border: 0;
+  border-radius: 999px;
+  background: #cbd5e1;
+  transition: background 0.2s ease;
+}
+
+.settings-toggle span {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.2);
+  transition: transform 0.2s ease;
+}
+
+.settings-toggle.enabled {
+  background: var(--primary);
+}
+
+.settings-toggle.enabled span {
+  transform: translateX(20px);
+}
+
+.settings-link {
+  flex-shrink: 0;
+  padding: 9px 13px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.settings-link:hover {
+  background: var(--primary-soft);
+}
+
+@media (max-width: 560px) {
+  .settings-card {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 16px;
+  }
+
+  .settings-toggle,
+  .settings-link {
+    margin-left: 60px;
+  }
+}

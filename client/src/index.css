@@ -1,0 +1,119 @@
+:root {
+  --bg: #f3f0e8;
+  --page-bg: #f3f0e8;
+  --surface: #fffdf7;
+  --surface-soft: #ece8dd;
+  --nav-bg: #fffdf7;
+  --card-bg: #fffdf7;
+  --input-bg: #f7f4eb;
+  --hover-bg: #ece8dd;
+
+  --primary: #c7f36b;
+  --primary-dark: #111318;
+  --primary-soft: #edf8c9;
+  --accent-coral: #ff8066;
+  --ink: #111318;
+  --aubergine: #211a2c;
+  --lavender-grey: #a7a3b4;
+
+  --secondary: #211a2c;
+  --text: #111318;
+  --text-color: #111318;
+  --text-soft: #65616c;
+  --secondary-text: #65616c;
+  --text-muted: #817d89;
+  --muted-text: #817d89;
+
+  --border: #ddd8c9;
+  --border-color: #ddd8c9;
+  --success: #16a34a;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+
+  --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 14px 40px rgba(15, 23, 42, 0.1);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+
+  color-scheme: light;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+html[data-theme="dark"] {
+  --bg: #111318;
+  --page-bg: #111318;
+  --surface: #211a2c;
+  --surface-soft: #19151f;
+  --nav-bg: #17151b;
+  --card-bg: #211a2c;
+  --input-bg: #19151f;
+  --hover-bg: #2a2335;
+
+  --secondary: #f3f0e8;
+  --text: #f3f0e8;
+  --text-color: #f3f0e8;
+  --text-soft: #c5c0cf;
+  --secondary-text: #c5c0cf;
+  --text-muted: #a7a3b4;
+  --muted-text: #a7a3b4;
+
+  --border: #3a3344;
+  --border-color: #3a3344;
+
+  color-scheme: dark;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(199, 243, 107, 0.72);
+  outline-offset: 2px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(255, 128, 102, 0.24);
+}

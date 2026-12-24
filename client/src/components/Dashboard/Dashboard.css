@@ -1,0 +1,16 @@
+.dashboard {
+  margin-left: 260px;
+  padding: 88px clamp(20px, 3vw, 40px) 32px;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background:
+    radial-gradient(circle at 100% 0, rgba(255, 128, 102, 0.055), transparent 22rem),
+    var(--page-bg);
+}
+
+@media (max-width: 760px) {
+  .dashboard {
+    margin-left: 0;
+    padding: 82px 16px 24px;
+  }
+}
